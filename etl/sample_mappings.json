@@ -1,0 +1,49 @@
+{
+  "driver_names": {
+    "M. Schumacher": {
+      "forename": "Michael",
+      "surname": "Schumacher"
+    },
+    "R. Schumacher": {
+      "forename": "Ralf",
+      "surname": "Schumacher"
+    },
+    "J. Villeneuve": {
+      "forename": "Jacques",
+      "surname": "Villeneuve"
+    },
+    "G. Villeneuve": {
+      "forename": "Gilles",
+      "surname": "Villeneuve"
+    }
+  },
+  "constructor_names": {
+    "Red Bull Racing": "Red Bull",
+    "Red Bull Racing-Renault": "Red Bull",
+    "Scuderia Ferrari": "Ferrari",
+    "Mercedes-Benz": "Mercedes",
+    "Mercedes AMG": "Mercedes"
+  },
+  "column_mappings": {
+    "drivers": {
+      "driver_id": "driverId",
+      "driver_ref": "driverRef",
+      "first_name": "forename",
+      "last_name": "surname",
+      "birth_date": "dob"
+    },
+    "constructors": {
+      "constructor_id": "constructorId",
+      "constructor_ref": "constructorRef",
+      "team_name": "name"
+    },
+    "races": {
+      "race_id": "raceId",
+      "circuit_id": "circuitId",
+      "race_year": "year",
+      "race_round": "round",
+      "race_name": "name",
+      "race_date": "date"
+    }
+  }
+}

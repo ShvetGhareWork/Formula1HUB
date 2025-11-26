@@ -1,0 +1,222 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --font-inter: 'Inter', system-ui, -apple-system, sans-serif;
+    --font-racing: 'Racing Sans One', cursive;
+    --font-mono: 'JetBrains Mono', 'Courier New', monospace;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-f1-black text-f1-white font-sans antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-bold;
+    font-family: var(--font-racing);
+  }
+
+  h1 {
+    @apply text-4xl md:text-5xl lg:text-6xl;
+  }
+
+  h2 {
+    @apply text-3xl md:text-4xl lg:text-5xl;
+  }
+
+  h3 {
+    @apply text-2xl md:text-3xl lg:text-4xl;
+  }
+  
+  .font-racing {
+    font-family: var(--font-racing);
+  }
+  
+  .font-display {
+    font-family: var(--font-racing);
+  }
+}
+
+@layer components {
+  /* Button Styles */
+  .btn {
+    @apply px-6 py-3 rounded-lg font-semibold transition-all duration-300 inline-flex items-center justify-center gap-2;
+  }
+
+  .btn-primary {
+    @apply bg-f1-red text-white hover:bg-f1-red-dark hover:shadow-f1-glow active:scale-95;
+  }
+
+  .btn-secondary {
+    @apply bg-f1-gray-medium text-white hover:bg-f1-gray-light active:scale-95;
+  }
+
+  .btn-outline {
+    @apply border-2 border-f1-red text-f1-red hover:bg-f1-red hover:text-white active:scale-95;
+  }
+
+  /* Card Styles */
+  .card {
+    @apply bg-f1-gray-dark rounded-xl p-6 shadow-lg border border-f1-gray-medium transition-all duration-300;
+  }
+
+  .card-hover {
+    @apply card hover:shadow-f1-glow hover:border-f1-red hover:-translate-y-1;
+  }
+
+  /* Input Styles */
+  .input {
+    @apply w-full px-4 py-3 bg-f1-gray-medium border border-f1-gray-light rounded-lg text-white placeholder-gray-400 focus:outline-none focus:border-f1-red focus:ring-2 focus:ring-f1-red/50 transition-all;
+  }
+
+  /* Container */
+  .container-custom {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+
+  /* Gradient Text */
+  .gradient-text {
+    @apply bg-gradient-to-r from-f1-red via-f1-red-light to-f1-red bg-clip-text text-transparent;
+  }
+
+  /* Racing Stripe */
+  .racing-stripe {
+    @apply relative before:absolute before:left-0 before:top-0 before:h-full before:w-1 before:bg-gradient-to-b before:from-f1-red before:to-transparent;
+  }
+
+  /* Stat Card */
+  .stat-card {
+    @apply bg-gradient-to-br from-f1-gray-dark to-f1-gray-medium p-6 rounded-xl border border-f1-gray-light;
+  }
+
+  /* Loading Spinner */
+  .spinner {
+    @apply animate-spin rounded-full border-4 border-f1-gray-light border-t-f1-red;
+  }
+  
+  /* Card Inner Styling */
+  .card-inner {
+    @apply bg-f1-gray-medium/50 rounded-lg;
+  }
+}
+
+@layer utilities {
+  .text-shadow {
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+  }
+
+  .text-shadow-glow {
+    text-shadow: 0 0 10px rgba(225, 6, 0, 0.8);
+  }
+
+  .backdrop-blur-custom {
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+  }
+  
+  .backdrop-blur-lg {
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-f1-gray-dark;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-f1-gray-light rounded-full hover:bg-f1-red;
+}
+
+/* Animations */
+@keyframes slideInFromLeft {
+  0% {
+    transform: translateX(-100%);
+    opacity: 0;
+  }
+  100% {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes slideInFromRight {
+  0% {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  100% {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+.animate-slide-in-left {
+  animation: slideInFromLeft 0.5s ease-out;
+}
+
+.animate-slide-in-right {
+  animation: slideInFromRight 0.5s ease-out;
+}
+
+/* Carbon Fiber Background */
+.carbon-fiber-bg {
+  background-image: 
+    linear-gradient(27deg, #151515 5px, transparent 5px),
+    linear-gradient(207deg, #151515 5px, transparent 5px),
+    linear-gradient(27deg, #222 5px, transparent 5px),
+    linear-gradient(207deg, #222 5px, transparent 5px);
+  background-size: 10px 10px;
+  background-position: 0 0, 0 0, 5px 5px, 5px 5px;
+}
+
+/* Checkered Flag Pattern */
+.checkered-bg {
+  background-image: 
+    linear-gradient(45deg, #1a1a1a 25%, transparent 25%),
+    linear-gradient(-45deg, #1a1a1a 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #1a1a1a 75%),
+    linear-gradient(-45deg, transparent 75%, #1a1a1a 75%);
+  background-size: 20px 20px;
+  background-position: 0 0, 0 10px, 10px -10px, -10px 0px;
+}
+
+.bg-checkered {
+  background-image: 
+    linear-gradient(45deg, #1a1a1a 25%, transparent 25%),
+    linear-gradient(-45deg, #1a1a1a 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #1a1a1a 75%),
+    linear-gradient(-45deg, transparent 75%, #1a1a1a 75%);
+  background-size: 20px 20px;
+  background-position: 0 0, 0 10px, 10px -10px, -10px 0px;
+}
+
+/* Image hover effects */
+.image-hover-zoom {
+  transition: transform 0.3s ease;
+}
+
+.image-hover-zoom:hover {
+  transform: scale(1.05);
+}

@@ -1,0 +1,10 @@
+# Logs
+logs/
+*.log
+
+# ETL input files (CSVs are large)
+input/*.csv
+
+# Keep directory structure
+!input/.gitkeep
+!logs/.gitkeep

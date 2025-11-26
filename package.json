@@ -1,0 +1,54 @@
+{
+  "name": "f1hub",
+  "version": "1.0.0",
+  "description": "Formula 1 Analytics Platform - MERN Stack",
+  "private": true,
+  "workspaces": [
+    "apps/backend",
+    "apps/frontend"
+  ],
+  "scripts": {
+    "dev": "docker-compose up",
+    "dev:backend": "npm run dev --workspace=@f1hub/backend",
+    "dev:frontend": "npm run dev --workspace=@f1hub/frontend",
+    "build": "npm run build --workspaces",
+    "build:backend": "npm run build --workspace=@f1hub/backend",
+    "build:frontend": "npm run build --workspace=@f1hub/frontend",
+    "start": "npm run start --workspaces",
+    "test": "npm run test --workspaces",
+    "lint": "npm run lint --workspaces",
+    "clean": "npm run clean --workspaces && rm -rf node_modules",
+    "etl:run": "cd etl && python merge_and_normalize.py",
+    "etl:dry-run": "cd etl && python merge_and_normalize.py --dry-run",
+    "seed:run": "npm run seed --workspace=@f1hub/backend",
+    "docker:build": "docker-compose build",
+    "docker:up": "docker-compose up -d",
+    "docker:down": "docker-compose down",
+    "docker:logs": "docker-compose logs -f"
+  },
+  "keywords": [
+    "formula1",
+    "f1",
+    "mern",
+    "nextjs",
+    "mongodb",
+    "express",
+    "react",
+    "nodejs"
+  ],
+  "author": "F1Hub Team",
+  "license": "MIT",
+  "devDependencies": {
+    "eslint": "^8.57.0",
+    "prettier": "^3.2.5"
+  },
+  "overrides": {
+    "caniuse-lite": "^1.0.30001600",
+    "browserslist": "^4.23.0",
+    "autoprefixer": "^10.4.19"
+  },
+  "engines": {
+    "node": ">=18.0.0",
+    "npm": ">=9.0.0"
+  }
+}
